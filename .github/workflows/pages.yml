@@ -1,5 +1,5 @@
 # Publishes only the public/ folder to GitHub Pages.
-# Repo Settings → Pages → Source must be set to "GitHub Actions".
+# Repo Settings → Pages → Source must be set to "GitHub Actions"...
 name: Deploy site
 
 on:
