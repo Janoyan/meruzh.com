@@ -4,7 +4,7 @@
     {
       "name": "site",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "http-server", ".", "-p", "8091", "-e", "html", "-c-1", "--silent"],
+      "runtimeArgs": ["--yes", "http-server", "public", "-p", "8091", "-e", "html", "-c-1", "--silent"],
       "port": 8091
     }
   ]
