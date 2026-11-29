@@ -4,6 +4,53 @@
  * moves their existing #container node into the post card at runtime.
  */
 
+/* ---------- theme (light / dark) ---------- */
+
+const THEME_KEY = 'theme';
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function savedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function currentTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  updateThemeToggle();
+}
+
+function updateThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.setAttribute('aria-checked', String(currentTheme() === 'dark'));
+}
+
+function bindThemeToggle() {
+  updateThemeToggle();
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* private mode: the choice just won't be remembered */
+    }
+    applyTheme(next);
+  });
+}
+
+// Follow the system setting until the visitor picks a theme themselves.
+applyTheme(savedTheme() || (systemDark.matches ? 'dark' : 'light'));
+systemDark.addEventListener('change', (e) => {
+  if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+});
+
 const PROFILE = {
   name: 'Meruzh Janoyan',
   nameArm: 'Մերուժ Ջանոյան',
@@ -29,12 +76,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (document.body.classList.contains('profile-page')) {
     const data = await dataPromise;
     if (data) renderProfilePage(data);
+    bindThemeToggle();
     startNetworkBackground();
     return;
   }
 
   if (document.querySelector('#container > .wrapper')) {
     renderPostPage();
+    bindThemeToggle();
     startNetworkBackground();
     const data = await dataPromise;
     if (data) fillPostPage(data);
@@ -83,6 +132,9 @@ function startNetworkBackground() {
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
+    const dark = currentTheme() === 'dark';
+    const lineRGB = dark ? '113, 183, 251' : '10, 102, 194';
+    const lineAlpha = dark ? 0.18 : 0.22;
 
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -90,7 +142,7 @@ function startNetworkBackground() {
         const b = nodes[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < LINK) {
-          ctx.strokeStyle = `rgba(10, 102, 194, ${0.22 * (1 - d / LINK)})`;
+          ctx.strokeStyle = `rgba(${lineRGB}, ${lineAlpha * (1 - d / LINK)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -101,7 +153,7 @@ function startNetworkBackground() {
     }
 
     for (const n of nodes) {
-      ctx.fillStyle = 'rgba(0, 170, 128, 0.55)';
+      ctx.fillStyle = dark ? 'rgba(61, 219, 176, 0.5)' : 'rgba(0, 170, 128, 0.55)';
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
       ctx.fill();
@@ -136,6 +188,7 @@ function startNetworkBackground() {
     resizeTimer = setTimeout(resize, 150);
   });
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   resize();
   start();
@@ -185,13 +238,14 @@ function durationText(months) {
     .join(' ');
 }
 
-function shortAgo(date) {
+function shortAgo(date, lang) {
   const days = Math.floor((Date.now() - date.getTime()) / 86400000);
-  if (days >= 365) return `${Math.floor(days / 365)}y`;
-  if (days >= 30) return `${Math.floor(days / 30)}mo`;
-  if (days >= 7) return `${Math.floor(days / 7)}w`;
-  if (days >= 1) return `${days}d`;
-  return 'today';
+  const hy = lang === 'hy';
+  if (days >= 365) return `${Math.floor(days / 365)}${hy ? ' տարի' : 'y'}`;
+  if (days >= 30) return `${Math.floor(days / 30)}${hy ? ' ամիս' : 'mo'}`;
+  if (days >= 7) return `${Math.floor(days / 7)}${hy ? ' շաբաթ' : 'w'}`;
+  if (days >= 1) return `${days}${hy ? ' օր' : 'd'}`;
+  return hy ? 'այսօր' : 'today';
 }
 
 function initials(name) {
@@ -262,7 +316,7 @@ function formatArmDate(date) {
 
 /* ---------- shared chrome ---------- */
 
-function topNav(active) {
+function topNav() {
   return `
   <header class="topnav">
     <div class="topnav-inner">
@@ -273,10 +327,11 @@ function topNav(active) {
         <div id="search-results" class="search-results" hidden></div>
       </div>
       <nav class="nav-links">
-        <a href="/" class="${active === 'home' ? 'active' : ''}"><i class="fa-solid fa-house"></i><span>Home</span></a>
-        <a href="/#activity" class="${active === 'posts' ? 'active' : ''}"><i class="fa-solid fa-newspaper"></i><span>Articles</span></a>
-        <a href="/#experience"><i class="fa-solid fa-briefcase"></i><span>Experience</span></a>
-        <a href="#" data-contact><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+        <button type="button" id="theme-toggle" class="theme-switch" role="switch" aria-checked="false" aria-label="Dark mode">
+          <i class="fa-solid fa-sun switch-icon sun" aria-hidden="true"></i>
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <i class="fa-solid fa-moon switch-icon moon" aria-hidden="true"></i>
+        </button>
       </nav>
     </div>
   </header>`;
@@ -380,7 +435,7 @@ function renderProfilePage(data) {
   const armenianPosts = data.publications.filter((p) => p.hide && isArmenian(p.title));
 
   document.body.innerHTML = `
-  ${topNav('home')}
+  ${topNav()}
   <div class="page profile-layout">
     <main class="main-col">
 
@@ -440,16 +495,6 @@ function renderProfilePage(data) {
     </main>
 
     <aside class="side-col">
-      <section class="card side-card">
-        <h3>Links</h3>
-        <ul class="link-list">
-          ${data.website ? `<li><i class="fa-solid fa-globe"></i><a href="${esc(link(data.website))}">${esc(data.website)}</a></li>` : ''}
-          ${data.github ? `<li><i class="fa-brands fa-github"></i><a href="${esc(link(data.github))}" target="_blank" rel="noopener">${esc(data.github)}</a></li>` : ''}
-          ${data.linkedin ? `<li><i class="fa-brands fa-linkedin"></i><a href="${esc(link(data.linkedin))}" target="_blank" rel="noopener">${esc(data.linkedin)}</a></li>` : ''}
-          ${data.youtube ? `<li><i class="fa-brands fa-youtube"></i><a href="${esc(link(data.youtube))}" target="_blank" rel="noopener">${esc(data.youtube)}</a></li>` : ''}
-        </ul>
-      </section>
-
       ${armenianPosts.length ? `
       <section class="card side-card">
         <h3>Հայերեն հոդվածներ</h3>
@@ -608,7 +653,7 @@ function renderPostPage() {
 
   const shell = document.createElement('div');
   shell.innerHTML = `
-  ${topNav('posts')}
+  ${topNav()}
   <div class="page post-layout">
     <aside class="left-col">
       <section class="card mini-profile">
@@ -624,12 +669,12 @@ function renderPostPage() {
     <main class="center-col">
       <article class="card post">
         <header class="post-head">
-          <a href="/"><img class="avatar-sm" src="${PROFILE.smallAvatar}" alt=""></a>
+          <a href="/"><img class="avatar-sm" src="${PROFILE.avatar}" alt="${PROFILE.name}"></a>
           <div class="post-author">
             <a href="/" class="author-name">${name}</a>
             <p class="author-headline" id="author-headline">Senior Software Engineer</p>
             <p class="post-date" id="post-date">${
-              date ? `<span title="${esc(fullDate(date, lang))}">${shortAgo(date)}</span> · ${esc(fullDate(date, lang))} · ` : ''
+              date ? `<span title="${esc(fullDate(date, lang))}">${shortAgo(date, lang)}</span> · ${esc(fullDate(date, lang))} · ` : ''
             }<i class="fa-solid fa-earth-americas"></i></p>
           </div>
         </header>
@@ -667,7 +712,7 @@ function fillPostPage(data) {
   if (current && !publishedDate()) {
     const date = new Date(current.dateString);
     document.getElementById('post-date').innerHTML =
-      `<span>${shortAgo(date)}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
+      `<span>${shortAgo(date, pageLang())}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
   }
 
   if (current) {

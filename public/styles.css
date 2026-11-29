@@ -12,6 +12,9 @@
     --primary: #0a66c2;
     --primary-hover: #004182;
     --primary-soft: rgba(10, 102, 194, 0.1);
+    --page-bg: #eceae5;
+    --dot: rgba(0, 0, 0, 0.055);
+    --input-bg: #edf3f8;
     --hover: rgba(0, 0, 0, 0.06);
     --radius: 8px;
     --nav-h: 52px;
@@ -94,7 +97,7 @@ button { font: inherit; }
     height: 34px;
     border: none;
     border-radius: 4px;
-    background: #edf3f8;
+    background: var(--input-bg);
     padding: 0 10px 0 36px;
     font: inherit;
     color: var(--text);
@@ -147,27 +150,6 @@ button { font: inherit; }
     height: 100%;
 }
 
-.nav-links a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-width: 80px;
-    padding: 0 8px;
-    color: var(--text-2);
-    text-decoration: none;
-    font-size: 12px;
-    border-bottom: 2px solid transparent;
-}
-
-.nav-links a i { font-size: 20px; margin-bottom: 2px; }
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--text);
-}
-
-.nav-links a.active { border-bottom-color: var(--text); }
 
 /* ---------- layout ---------- */
 
@@ -472,19 +454,6 @@ button { font: inherit; }
 
 .side-card .sub { margin-top: -10px; color: var(--text-2); font-weight: 400; }
 
-.link-list { list-style: none; margin: 0; padding: 0; }
-
-.link-list li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 0;
-    word-break: break-all;
-}
-
-.link-list i { width: 18px; text-align: center; color: var(--text-2); font-size: 16px; }
-.link-list a { text-decoration: none; font-weight: 600; }
-.link-list a:hover { text-decoration: underline; }
 
 .mini-posts { list-style: none; margin: 0; padding: 0; }
 
@@ -842,8 +811,6 @@ p.cite {
     .profile-layout,
     .post-layout { grid-template-columns: minmax(0, 1fr); }
     .side-col, .right-col { position: static; }
-    .nav-links a { min-width: 56px; }
-    .nav-links a span { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -859,7 +826,6 @@ p.cite {
     .activity-desc { -webkit-line-clamp: 2; }
     .topnav-inner { padding: 0 8px; }
     .search { flex: 1 1 auto; }
-    .nav-links a { min-width: 44px; padding: 0 4px; }
     #container > .wrapper { padding: 4px 12px 12px; font-size: 17px; }
     .youtube-iframe { width: 100%; height: 220px; }
     .site-footer { padding-bottom: 16px; }
@@ -878,8 +844,8 @@ p.cite {
 }
 
 body {
-    background-color: #eceae5;
-    background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+    background-color: var(--page-bg);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
     background-size: 22px 22px;
 }
 
@@ -947,7 +913,6 @@ body {
 
 .brand { box-shadow: 0 0 0 1px var(--cyber); }
 
-.nav-links a.active { border-bottom-color: var(--cyber); }
 
 .search input:focus { outline-color: var(--cyber); }
 
@@ -971,4 +936,89 @@ body {
         max-width: calc(100% - 140px);
         font-size: 11px;
     }
+}
+
+/* =========================================================
+   Dark mode — script.js sets data-theme on <html>.
+   Article text areas stay light on purpose: many articles
+   use their own light colours that need a light page.
+   ========================================================= */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1216;
+    --page-bg: #0e1216;
+    --card: #1b1f23;
+    --border: rgba(255, 255, 255, 0.12);
+    --text: rgba(255, 255, 255, 0.9);
+    --text-2: rgba(255, 255, 255, 0.62);
+    --text-3: rgba(255, 255, 255, 0.45);
+    --primary: #71b7fb;
+    --primary-hover: #a8d4ff;
+    --primary-soft: rgba(113, 183, 251, 0.16);
+    --hover: rgba(255, 255, 255, 0.08);
+    --input-bg: #2b3138;
+    --dot: rgba(255, 255, 255, 0.06);
+    --cyber-text: #3ddbb0;
+}
+
+:root[data-theme="dark"] #post-body { padding: 4px 12px 12px; }
+
+:root[data-theme="dark"] #container {
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* theme switch in the top bar */
+.nav-links { align-items: center; }
+
+.theme-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 60px;
+    height: 30px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 15px;
+    background: var(--input-bg);
+    box-shadow: inset 0 0 0 1px var(--border);
+    cursor: pointer;
+    transition: background 200ms;
+}
+
+.theme-switch .switch-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    color: var(--text-2);
+    transition: color 200ms;
+}
+
+.theme-switch .switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 200ms ease;
+}
+
+/* light: thumb sits on the sun */
+.theme-switch[aria-checked="false"] .sun { color: #e8a317; }
+
+/* dark: thumb slides over to the moon */
+.theme-switch[aria-checked="true"] { background: #0b2540; }
+.theme-switch[aria-checked="true"] .switch-thumb { transform: translateX(30px); background: #e8edf2; }
+.theme-switch[aria-checked="true"] .moon { color: #0b2540; }
+
+.theme-switch:hover { box-shadow: inset 0 0 0 1px var(--cyber); }
+.theme-switch:focus-visible { outline: 2px solid var(--cyber); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-switch, .theme-switch .switch-thumb, .theme-switch .switch-icon { transition: none; }
 }
