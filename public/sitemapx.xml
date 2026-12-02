@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://meruzh.com/</loc>
-    <lastmod>2026-11-15</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://meruzh.com/articles/6-tips-to-speed-up-node-js-apps-develop</loc>
@@ -103,5 +103,13 @@
   <url>
     <loc>https://meruzh.com/essay/it-heaven</loc>
     <lastmod>2023-11-17T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://meruzh.com/articles/si-scholarship</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://meruzh.com/articles/si-scholarship-arm</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url>
 </urlset>

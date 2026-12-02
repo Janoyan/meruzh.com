@@ -10,6 +10,23 @@
   "youtube": "www.youtube.com/@meruzh",
   "publications": [
     {
+      "title": "Ինչպես ստացա SISGP կրթաթոշակը",
+      "description": "Ինչու որոշեցի շարունակել ուսումս, ինչպես դիմեցի և ստացա Շվեդական ինստիտուտի կրթաթոշակը, և ինչ դժվարություններ անցա կացության քարտի համար։",
+      "image": "/components/si-scholarship/cover.jpg",
+      "link": "/articles/si-scholarship-arm",
+      "englishLink": "/articles/si-scholarship",
+      "dateString": "2026-12-02",
+      "hide": true
+    },
+    {
+      "title": "My story on SI Scholarship for Global Professionals",
+      "description": "Why I left software engineering to study again, and how I won the Swedish Institute scholarship and then fought for a residence permit through Moscow.",
+      "image": "/components/si-scholarship/cover.jpg",
+      "link": "/articles/si-scholarship",
+      "armenianLink": "/articles/si-scholarship-arm",
+      "dateString": "2026-12-02"
+    },
+    {
       "title": "Cybersecurity. Client side Limitations",
       "description": "The hacking experience that proved to me that client-side limitations cannot provide any real level of security",
       "image": "/components/cybersecurity-fe-side-limitations/cover.png",
