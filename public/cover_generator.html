@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Newsletter Cover Generator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            slateNavy: '#233142',
+            charcoalInk: '#2B2D30',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ensure clean, crisp canvas scaling inside its preview container */
+    #previewCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: #ffffff;
+    }
+
+    /* Subtle checkerboard backdrop behind the preview card */
+    .preview-stage {
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Smooth drag-over state */
+    .drop-active {
+      border-color: #233142 !important;
+      background-color: #f1f5f9 !important;
+    }
+
+    /* Custom color input appearance */
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-slateNavy text-white flex items-center justify-center shadow-sm">
+          <!-- Minimal frame icon SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M7 9v6M11 10h6M11 14h4" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+            Newsletter Cover Generator
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            LinkedIn Article 16:9 Cover Studio
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="downloadBtnTop"
+        type="button"
+        class="inline-flex items-center gap-2 bg-slateNavy hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 18h16" />
+        </svg>
+        <span>Download PNG</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left Sidebar: Controls -->
+      <aside class="lg:col-span-4 space-y-5 order-2 lg:order-1">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5">
+
+          <!-- Section 1: Date Range -->
+          <section class="space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              1. Issue Date Range
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="fromDate" class="block text-xs font-medium text-slate-700 mb-1">From</label>
+                <input
+                  id="fromDate"
+                  type="date"
+                  value="2026-12-14"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label for="toDate" class="block text-xs font-medium text-slate-700 mb-1">To</label>
+                <input
+                  id="toDate"
+                  type="date"
+                  value="2026-12-19"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent"
+                />
+              </div>
+            </div>
+            <p class="text-xs text-slate-500">
+              Preview headline: <span id="formattedDatePreview" class="font-semibold text-slate-800">DEC 14–19, 2026</span>
+            </p>
+          </section>
+
+          <hr class="border-slate-100" />
+
+          <!-- Section 2: Featured Image Upload -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                2. Featured Image
+              </h2>
+              <button
+                id="clearImageBtn"
+                type="button"
+                class="hidden text-xs font-medium text-rose-600 hover:text-rose-700 cursor-pointer"
+              >
+                Remove image
+              </button>
+            </div>
+
+            <!-- Drag and Drop Zone -->
+            <div
+              id="dropZone"
+              class="relative border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center transition hover:border-slate-400 hover:bg-slate-50 cursor-pointer"
+            >
+              <input
+                id="imageInput"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                class="sr-only"
+              />
+              <div class="flex flex-col items-center gap-2 pointer-events-none">
+                <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16l5-5 4 4 3-3 6 6M14 8h.01M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                  </svg>
+                </div>
+                <p class="text-sm font-medium text-slate-800" id="dropZoneText">
+                  Click to upload or drag &amp; drop
+                </p>
+                <p class="text-xs text-slate-500">PNG, JPG, JPEG, or WebP</p>
+              </div>
+            </div>
+
+            <!-- Fit Mode Toggle & Padding -->
+            <div class="space-y-2.5 pt-1">
+              <label class="block text-xs font-medium text-slate-700">Image Fit Mode</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-fit="contain"
+                  class="fit-btn rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer bg-slateNavy text-white border-slateNavy"
+                >
+                  Contain (no crop)
+                </button>
+                <button
+                  type="button"
+                  data-fit="cover"
+                  class="fit-btn rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+                >
+                  Cover (fill frame)
+                </button>
+              </div>
+
+              <div id="paddingControlWrap" class="pt-1">
+                <div class="flex items-center justify-between mb-1">
+                  <label for="imagePadding" class="text-xs font-medium text-slate-700">Frame Inner Padding</label>
+                  <span id="paddingValue" class="text-xs font-semibold text-slate-500">24 px</span>
+                </div>
+                <input
+                  id="imagePadding"
+                  type="range"
+                  min="0"
+                  max="80"
+                  step="4"
+                  value="24"
+                  class="w-full accent-slateNavy cursor-pointer"
+                />
+              </div>
+            </div>
+          </section>
+
+          <hr class="border-slate-100" />
+
+          <!-- Section 3: Editable Text -->
+          <section class="space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              3. Editorial Copy
+            </h2>
+
+            <div>
+              <label for="badgeInput" class="block text-xs font-medium text-slate-700 mb-1">Badge Label</label>
+              <input
+                id="badgeInput"
+                type="text"
+                value="CYBERSECURITY & AI"
+                maxlength="40"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label for="prefixInput" class="block text-xs font-medium text-slate-700 mb-1">Headline Prefix</label>
+              <input
+                id="prefixInput"
+                type="text"
+                value="WEEKLY NEWS:"
+                maxlength="36"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label for="subtitleInput" class="block text-xs font-medium text-slate-700 mb-1">Subtitle</label>
+              <textarea
+                id="subtitleInput"
+                rows="3"
+                maxlength="180"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent resize-none"
+              >A roundup of the cybersecurity and AI stories that caught my attention this week.</textarea>
+            </div>
+          </section>
+
+          <hr class="border-slate-100" />
+
+          <!-- Section 4: Style & Export Resolution -->
+          <section class="space-y-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              4. Style &amp; Export
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label for="accentColor" class="block text-xs font-medium text-slate-700 mb-1">Accent Color</label>
+                <div class="flex items-center gap-2 rounded-xl border border-slate-300 px-2.5 py-1.5 bg-white">
+                  <input
+                    id="accentColor"
+                    type="color"
+                    value="#233142"
+                    class="w-7 h-7 cursor-pointer"
+                  />
+                  <span id="accentHex" class="text-xs font-mono font-semibold text-slate-700 uppercase">#233142</span>
+                </div>
+              </div>
+
+              <div>
+                <label for="resolutionSelect" class="block text-xs font-medium text-slate-700 mb-1">Resolution</label>
+                <select
+                  id="resolutionSelect"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 focus:border-transparent"
+                >
+                  <option value="1920x1080" selected>1920 × 1080 (Article)</option>
+                  <option value="1200x675">1200 × 675 (Compact)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              id="downloadBtnBottom"
+              type="button"
+              class="w-full mt-2 inline-flex items-center justify-center gap-2 bg-slateNavy hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-sm transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 18h16" />
+              </svg>
+              <span>Download PNG Cover</span>
+            </button>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Right Main Area: Live Canvas Preview -->
+      <section class="lg:col-span-8 space-y-4 order-1 lg:order-2 lg:sticky lg:top-24">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Preview Header Bar -->
+          <div class="px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-xs font-semibold text-slate-700">Live Full-Resolution Preview</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span
+                id="resBadge"
+                class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700"
+              >
+                1920 × 1080 px • 16:9
+              </span>
+            </div>
+          </div>
+
+          <!-- Canvas Container -->
+          <div class="preview-stage p-4 sm:p-6 lg:p-8 flex items-center justify-center">
+            <div class="w-full rounded-xl overflow-hidden shadow-lg ring-1 ring-slate-900/10 bg-white">
+              <canvas id="previewCanvas" width="1920" height="1080"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Tip Banner / Status Toast -->
+        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1" />
+            </svg>
+            <span id="statusMessage">Tip: Exported PNGs are rendered at full native resolution for crisp display on LinkedIn.</span>
+          </div>
+          <span class="hidden sm:inline font-mono text-[11px] text-slate-400" id="filenamePreview">weekly-news-dec-14-19-2026.png</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // DOM References
+      // ============================================================
+      const canvas = document.getElementById('previewCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const fromDateInput = document.getElementById('fromDate');
+      const toDateInput = document.getElementById('toDate');
+      const formattedDatePreview = document.getElementById('formattedDatePreview');
+
+      const dropZone = document.getElementById('dropZone');
+      const dropZoneText = document.getElementById('dropZoneText');
+      const imageInput = document.getElementById('imageInput');
+      const clearImageBtn = document.getElementById('clearImageBtn');
+
+      const fitButtons = document.querySelectorAll('.fit-btn');
+      const imagePaddingInput = document.getElementById('imagePadding');
+      const paddingValue = document.getElementById('paddingValue');
+      const paddingControlWrap = document.getElementById('paddingControlWrap');
+
+      const badgeInput = document.getElementById('badgeInput');
+      const prefixInput = document.getElementById('prefixInput');
+      const subtitleInput = document.getElementById('subtitleInput');
+
+      const accentColorInput = document.getElementById('accentColor');
+      const accentHex = document.getElementById('accentHex');
+      const resolutionSelect = document.getElementById('resolutionSelect');
+      const resBadge = document.getElementById('resBadge');
+
+      const downloadBtnTop = document.getElementById('downloadBtnTop');
+      const downloadBtnBottom = document.getElementById('downloadBtnBottom');
+      const statusMessage = document.getElementById('statusMessage');
+      const filenamePreview = document.getElementById('filenamePreview');
+
+      // ============================================================
+      // Application State
+      // ============================================================
+      const state = {
+        fromDate: fromDateInput.value,
+        toDate: toDateInput.value,
+        badgeText: badgeInput.value,
+        prefixText: prefixInput.value,
+        subtitleText: subtitleInput.value,
+        accentColor: accentColorInput.value,
+        fitMode: 'contain', // 'contain' | 'cover'
+        imagePadding: parseInt(imagePaddingInput.value, 10),
+        width: 1920,
+        height: 1080,
+        uploadedImage: null,
+        uploadedFileName: '',
+      };
+
+      const MONTH_ABBR = [
+        'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
+        'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'
+      ];
+
+      // ============================================================
+      // Helper: Parse YYYY-MM-DD safely in local time
+      // ============================================================
+      function parseDateInput(dateStr) {
+        if (!dateStr) return null;
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      // ============================================================
+      // Helper: Smart date range formatting
+      // ============================================================
+      function formatDateRange(fromStr, toStr) {
+        const d1 = parseDateInput(fromStr);
+        const d2 = parseDateInput(toStr);
+
+        if (!d1 && !d2) return 'DEC 14–19, 2026';
+        if (d1 && !d2) {
+          return `${MONTH_ABBR[d1.getMonth()]} ${d1.getDate()}, ${d1.getFullYear()}`;
+        }
+        if (!d1 && d2) {
+          return `${MONTH_ABBR[d2.getMonth()]} ${d2.getDate()}, ${d2.getFullYear()}`;
+        }
+
+        // Ensure chronological order for display if user picks reversed dates
+        const start = d1 <= d2 ? d1 : d2;
+        const end = d1 <= d2 ? d2 : d1;
+
+        const m1 = MONTH_ABBR[start.getMonth()];
+        const m2 = MONTH_ABBR[end.getMonth()];
+        const day1 = start.getDate();
+        const day2 = end.getDate();
+        const y1 = start.getFullYear();
+        const y2 = end.getFullYear();
+
+        if (y1 === y2 && start.getMonth() === end.getMonth()) {
+          if (day1 === day2) {
+            return `${m1} ${day1}, ${y1}`;
+          }
+          return `${m1} ${day1}–${day2}, ${y1}`;
+        }
+
+        if (y1 === y2) {
+          return `${m1} ${day1} – ${m2} ${day2}, ${y1}`;
+        }
+
+        return `${m1} ${day1}, ${y1} – ${m2} ${day2}, ${y2}`;
+      }
+
+      // ============================================================
+      // Helper: Slugify for export filename
+      // ============================================================
+      function getExportFilename() {
+        const prefix = (state.prefixText || 'weekly-news')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || 'newsletter-cover';
+
+        const rangeSlug = formatDateRange(state.fromDate, state.toDate)
+          .toLowerCase()
+          .replace(/[–—]/g, '-')
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+
+        return `${prefix}-${rangeSlug}.png`;
+      }
+
+      // ============================================================
+      // Helper: Draw rounded rectangle path
+      // ============================================================
+      function roundedRectPath(context, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        context.beginPath();
+        context.moveTo(x + radius, y);
+        context.arcTo(x + w, y, x + w, y + h, radius);
+        context.arcTo(x + w, y + h, x, y + h, radius);
+        context.arcTo(x, y + h, x, y, radius);
+        context.arcTo(x, y, x + w, y, radius);
+        context.closePath();
+      }
+
+      // ============================================================
+      // Helper: Wrap text into lines fitting maxWidth
+      // ============================================================
+      function wrapTextLines(context, text, maxWidth) {
+        const paragraphs = String(text || '').split('\n');
+        const allLines = [];
+
+        paragraphs.forEach((paragraph) => {
+          const words = paragraph.trim().split(/\s+/);
+          if (words.length === 0 || (words.length === 1 && words[0] === '')) {
+            return;
+          }
+          let currentLine = words[0];
+          for (let i = 1; i < words.length; i++) {
+            const word = words[i];
+            const testLine = currentLine + ' ' + word;
+            if (context.measureText(testLine).width <= maxWidth) {
+              currentLine = testLine;
+            } else {
+              allLines.push(currentLine);
+              currentLine = word;
+            }
+          }
+          allLines.push(currentLine);
+        });
+
+        return allLines;
+      }
+
+      // ============================================================
+      // Helper: Draw minimal placeholder illustration inside card
+      // ============================================================
+      function drawPlaceholderGraphic(context, x, y, w, h, accentColor) {
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const scale = Math.min(w, h) / 560;
+
+        context.save();
+        // Soft subtle background tint inside frame
+        context.fillStyle = '#f8fafc';
+        context.fillRect(x, y, w, h);
+
+        // Minimal editorial browser/card frame icon
+        const boxW = 240 * scale;
+        const boxH = 172 * scale;
+        const bx = cx - boxW / 2;
+        const by = cy - boxH / 2 - 24 * scale;
+
+        context.strokeStyle = '#cbd5e1';
+        context.lineWidth = Math.max(2, 3 * scale);
+        context.fillStyle = '#ffffff';
+        roundedRectPath(context, bx, by, boxW, boxH, 16 * scale);
+        context.fill();
+        context.stroke();
+
+        // Top dots on placeholder frame
+        const dotColors = ['#e2e8f0', '#e2e8f0', '#e2e8f0'];
+        dotColors.forEach((c, idx) => {
+          context.beginPath();
+          context.fillStyle = c;
+          context.arc(bx + (24 + idx * 18) * scale, by + 22 * scale, 5 * scale, 0, Math.PI * 2);
+          context.fill();
+        });
+
+        // Mountain & sun icon inside placeholder frame
+        context.beginPath();
+        context.fillStyle = accentColor;
+        context.globalAlpha = 0.16;
+        context.arc(bx + 76 * scale, by + 76 * scale, 18 * scale, 0, Math.PI * 2);
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(bx + 36 * scale, by + 142 * scale);
+        context.lineTo(bx + 96 * scale, by + 84 * scale);
+        context.lineTo(bx + 142 * scale, by + 126 * scale);
+        context.lineTo(bx + 174 * scale, by + 98 * scale);
+        context.lineTo(bx + 206 * scale, by + 142 * scale);
+        context.closePath();
+        context.fillStyle = accentColor;
+        context.globalAlpha = 0.14;
+        context.fill();
+
+        // Caption text
+        context.globalAlpha = 1;
+        context.fillStyle = '#64748b';
+        context.font = `600 ${Math.round(24 * scale)}px Inter, system-ui, sans-serif`;
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText('Upload your featured image', cx, by + boxH + 46 * scale);
+
+        context.fillStyle = '#94a3b8';
+        context.font = `400 ${Math.round(18 * scale)}px Inter, system-ui, sans-serif`;
+        context.fillText('PNG, JPG, or WebP • Drag & drop supported', cx, by + boxH + 80 * scale);
+
+        context.restore();
+      }
+
+      // ============================================================
+      // Core Canvas Renderer
+      // ============================================================
+      function renderCover() {
+        const W = state.width;
+        const H = state.height;
+        const S = W / 1920; // Relative scale factor based on 1920px baseline
+
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+
+        const accent = state.accentColor || '#233142';
+        const dateRangeText = formatDateRange(state.fromDate, state.toDate);
+        formattedDatePreview.textContent = dateRangeText;
+        filenamePreview.textContent = getExportFilename();
+
+        // 1. Pure white background
+        ctx.save();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+
+        // Layout coordinates matching the clean editorial newsletter cover
+        const outerMarginX = 112 * S;
+        const accentBarW = 11 * S;
+        const barToTextGap = 40 * S;
+
+        const leftTextX = outerMarginX + accentBarW + barToTextGap;
+        const leftColMaxW = 680 * S;
+
+        // Right card dimensions (16:10-ish framed editorial card)
+        const cardW = 928 * S;
+        const cardH = 608 * S;
+        const cardX = W - outerMarginX - cardW;
+        const cardY = (H - cardH) / 2;
+        const cardRadius = 26 * S;
+
+        // 2. Measure left column content so we can vertically center it perfectly
+        const badgeText = (state.badgeText || '').trim().toUpperCase();
+        const prefixText = (state.prefixText || '').trim().toUpperCase();
+        const subtitleText = (state.subtitleText || '').trim();
+
+        // Badge measurements
+        const badgeFontSize = Math.round(24 * S);
+        const badgePadX = 28 * S;
+        const badgeH = 54 * S;
+        let badgeW = 0;
+        if (badgeText) {
+          ctx.font = `700 ${badgeFontSize}px Inter, system-ui, sans-serif`;
+          // Emulate slight uppercase tracking by measuring manually
+          badgeW = measureTrackedText(ctx, badgeText, 1.4 * S) + badgePadX * 2;
+        }
+
+        // Headline measurements
+        const headlineFontSize = Math.round(68 * S);
+        const headlineLineHeight = headlineFontSize * 1.16;
+        ctx.font = `800 ${headlineFontSize}px Inter, system-ui, sans-serif`;
+
+        const headlineLines = [];
+        if (prefixText) {
+          headlineLines.push(...wrapTextLines(ctx, prefixText, leftColMaxW));
+        }
+        headlineLines.push(...wrapTextLines(ctx, dateRangeText, leftColMaxW));
+
+        // Subtitle measurements
+        const subtitleFontSize = Math.round(35 * S);
+        const subtitleLineHeight = subtitleFontSize * 1.4;
+        ctx.font = `400 ${subtitleFontSize}px Inter, system-ui, sans-serif`;
+        const subtitleLines = subtitleText
+          ? wrapTextLines(ctx, subtitleText, leftColMaxW)
+          : [];
+
+        // Vertical gaps
+        const gapBadgeToHeadline = badgeText ? 42 * S : 0;
+        const gapHeadlineToSubtitle = subtitleLines.length > 0 ? 34 * S : 0;
+
+        const totalLeftH =
+          (badgeText ? badgeH : 0) +
+          gapBadgeToHeadline +
+          headlineLines.length * headlineLineHeight +
+          gapHeadlineToSubtitle +
+          subtitleLines.length * subtitleLineHeight;
+
+        const leftStartY = (H - totalLeftH) / 2;
+
+        // 3. Draw vertical accent bar
+        const barPaddingY = 12 * S;
+        ctx.save();
+        ctx.fillStyle = accent;
+        roundedRectPath(
+          ctx,
+          outerMarginX,
+          leftStartY - barPaddingY,
+          accentBarW,
+          totalLeftH + barPaddingY * 2,
+          accentBarW / 2
+        );
+        ctx.fill();
+        ctx.restore();
+
+        let cursorY = leftStartY;
+
+        // 4. Draw rounded pill badge
+        if (badgeText) {
+          ctx.save();
+          ctx.fillStyle = accent;
+          roundedRectPath(ctx, leftTextX, cursorY, badgeW, badgeH, badgeH / 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 ${badgeFontSize}px Inter, system-ui, sans-serif`;
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          drawTrackedText(ctx, badgeText, leftTextX + badgePadX, cursorY + badgeH / 2 + 1 * S, 1.4 * S);
+          ctx.restore();
+
+          cursorY += badgeH + gapBadgeToHeadline;
+        }
+
+        // 5. Draw bold uppercase headline
+        ctx.save();
+        ctx.fillStyle = accent;
+        ctx.font = `800 ${headlineFontSize}px Inter, system-ui, sans-serif`;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        headlineLines.forEach((line, idx) => {
+          ctx.fillText(line, leftTextX, cursorY + idx * headlineLineHeight);
+        });
+        ctx.restore();
+
+        cursorY += headlineLines.length * headlineLineHeight + gapHeadlineToSubtitle;
+
+        // 6. Draw editable subtitle in Charcoal Ink
+        if (subtitleLines.length > 0) {
+          ctx.save();
+          ctx.fillStyle = '#2B2D30';
+          ctx.font = `400 ${subtitleFontSize}px Inter, system-ui, sans-serif`;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          subtitleLines.forEach((line, idx) => {
+            ctx.fillText(line, leftTextX, cursorY + idx * subtitleLineHeight);
+          });
+          ctx.restore();
+        }
+
+        // 7. Draw right framed card with soft drop shadow
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.10)';
+        ctx.shadowBlur = 42 * S;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 18 * S;
+        ctx.fillStyle = '#FFFFFF';
+        roundedRectPath(ctx, cardX, cardY, cardW, cardH, cardRadius);
+        ctx.fill();
+        ctx.restore();
+
+        // Clip interior of card for image/placeholder
+        ctx.save();
+        roundedRectPath(ctx, cardX, cardY, cardW, cardH, cardRadius);
+        ctx.clip();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(cardX, cardY, cardW, cardH);
+
+        if (state.uploadedImage) {
+          const img = state.uploadedImage;
+          const imgW = img.naturalWidth || img.width;
+          const imgH = img.naturalHeight || img.height;
+
+          if (state.fitMode === 'cover') {
+            // Fill frame edge-to-edge while preserving aspect ratio
+            const scale = Math.max(cardW / imgW, cardH / imgH);
+            const drawW = imgW * scale;
+            const drawH = imgH * scale;
+            const drawX = cardX + (cardW - drawW) / 2;
+            const drawY = cardY + (cardH - drawH) / 2;
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+          } else {
+            // Contain (no crop) with configurable inner padding
+            const pad = state.imagePadding * S;
+            const availW = Math.max(10, cardW - pad * 2);
+            const availH = Math.max(10, cardH - pad * 2);
+            const scale = Math.min(availW / imgW, availH / imgH);
+            const drawW = imgW * scale;
+            const drawH = imgH * scale;
+            const drawX = cardX + (cardW - drawW) / 2;
+            const drawY = cardY + (cardH - drawH) / 2;
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+          }
+        } else {
+          drawPlaceholderGraphic(ctx, cardX, cardY, cardW, cardH, accent);
+        }
+        ctx.restore();
+
+        // Crisp dark border around framed card (~2.5px at 1920w)
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = Math.max(1.5, 2.5 * S);
+        roundedRectPath(ctx, cardX, cardY, cardW, cardH, cardRadius);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // ============================================================
+      // Helper: Letter-spacing (tracking) for crisp badge text
+      // ============================================================
+      function measureTrackedText(context, text, tracking) {
+        let width = 0;
+        for (let i = 0; i < text.length; i++) {
+          width += context.measureText(text[i]).width;
+          if (i < text.length - 1) width += tracking;
+        }
+        return width;
+      }
+
+      function drawTrackedText(context, text, x, y, tracking) {
+        let cursor = x;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          context.fillText(ch, cursor, y);
+          cursor += context.measureText(ch).width + tracking;
+        }
+      }
+
+      // ============================================================
+      // Image Upload Handling
+      // ============================================================
+      function handleFile(file) {
+        if (!file) return;
+        const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
+        if (!validTypes.includes(file.type)) {
+          showStatus('Please upload a PNG, JPG, JPEG, or WebP image.');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            state.uploadedImage = img;
+            state.uploadedFileName = file.name;
+            dropZoneText.textContent = file.name;
+            clearImageBtn.classList.remove('hidden');
+            showStatus(`Loaded "${file.name}" (${img.naturalWidth} × ${img.naturalHeight} px).`);
+            renderCover();
+          };
+          img.onerror = function () {
+            showStatus('Could not read the selected image. Please try another file.');
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearImage() {
+        state.uploadedImage = null;
+        state.uploadedFileName = '';
+        imageInput.value = '';
+        dropZoneText.textContent = 'Click to upload or drag & drop';
+        clearImageBtn.classList.add('hidden');
+        showStatus('Image removed. Showing placeholder frame.');
+        renderCover();
+      }
+
+      function showStatus(msg) {
+        statusMessage.textContent = msg;
+      }
+
+      // ============================================================
+      // Export PNG
+      // ============================================================
+      function downloadPNG() {
+        renderCover();
+        const filename = getExportFilename();
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showStatus(`Exported ${filename} (${state.width} × ${state.height} px).`);
+      }
+
+      // ============================================================
+      // Event Listeners
+      // ============================================================
+      fromDateInput.addEventListener('input', (e) => {
+        state.fromDate = e.target.value;
+        renderCover();
+      });
+
+      toDateInput.addEventListener('input', (e) => {
+        state.toDate = e.target.value;
+        renderCover();
+      });
+
+      badgeInput.addEventListener('input', (e) => {
+        state.badgeText = e.target.value;
+        renderCover();
+      });
+
+      prefixInput.addEventListener('input', (e) => {
+        state.prefixText = e.target.value;
+        renderCover();
+      });
+
+      subtitleInput.addEventListener('input', (e) => {
+        state.subtitleText = e.target.value;
+        renderCover();
+      });
+
+      accentColorInput.addEventListener('input', (e) => {
+        state.accentColor = e.target.value;
+        accentHex.textContent = e.target.value.toUpperCase();
+        renderCover();
+      });
+
+      resolutionSelect.addEventListener('change', (e) => {
+        const [w, h] = e.target.value.split('x').map(Number);
+        state.width = w;
+        state.height = h;
+        resBadge.textContent = `${w} × ${h} px • 16:9`;
+        renderCover();
+      });
+
+      fitButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-fit');
+          state.fitMode = mode;
+
+          fitButtons.forEach((b) => {
+            const isActive = b.getAttribute('data-fit') === mode;
+            b.classList.toggle('bg-slateNavy', isActive);
+            b.classList.toggle('text-white', isActive);
+            b.classList.toggle('border-slateNavy', isActive);
+            b.classList.toggle('bg-white', !isActive);
+            b.classList.toggle('text-slate-700', !isActive);
+            b.classList.toggle('border-slate-300', !isActive);
+          });
+
+          paddingControlWrap.classList.toggle('opacity-40', mode === 'cover');
+          imagePaddingInput.disabled = mode === 'cover';
+          renderCover();
+        });
+      });
+
+      imagePaddingInput.addEventListener('input', (e) => {
+        state.imagePadding = parseInt(e.target.value, 10);
+        paddingValue.textContent = `${state.imagePadding} px`;
+        renderCover();
+      });
+
+      // Drop zone interactions
+      dropZone.addEventListener('click', () => imageInput.click());
+      imageInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('drop-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((eventName) => {
+        dropZone.addEventListener(eventName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('drop-active');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleFile(files[0]);
+        }
+      });
+
+      clearImageBtn.addEventListener('click', clearImage);
+      downloadBtnTop.addEventListener('click', downloadPNG);
+      downloadBtnBottom.addEventListener('click', downloadPNG);
+
+      // Re-render once Google Fonts finish loading so Inter is used immediately
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderCover());
+      }
+
+      // Initial render
+      renderCover();
+    })();
+  </script>
+</body>
+</html>
