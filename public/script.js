@@ -291,6 +291,12 @@ function visiblePosts(data) {
     .sort((a, b) => (a.dateString > b.dateString ? -1 : 1));
 }
 
+function visibleNews(data) {
+  return [...(data.news || [])]
+    .filter((n) => !n.hide)
+    .sort((a, b) => (a.dateString > b.dateString ? -1 : 1));
+}
+
 function currentRole(data) {
   return [...data.companies].sort((a, b) => (a.startDate > b.startDate ? -1 : 1)).find((c) => !c.endDate);
 }
@@ -323,7 +329,7 @@ function topNav() {
       <a class="brand" href="/" aria-label="Home"><img src="${PROFILE.smallAvatar}" alt=""></a>
       <div class="search">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="search-input" type="search" placeholder="Search articles" autocomplete="off" aria-label="Search articles">
+        <input id="search-input" type="search" placeholder="Search articles &amp; news" autocomplete="off" aria-label="Search articles and news">
         <div id="search-results" class="search-results" hidden></div>
       </div>
       <nav class="nav-links">
@@ -348,16 +354,19 @@ function bindSearch(data) {
       box.hidden = true;
       return;
     }
-    const hits = data.publications
+    const allItems = [...data.publications, ...(data.news || [])];
+    const hits = allItems
       .filter((p) => `${p.title} ${p.description}`.toLowerCase().includes(q))
       .slice(0, 8);
     box.innerHTML = hits.length
       ? hits.map((p) => `
           <a href="${esc(p.link)}">
-            <img src="${esc(p.image)}" alt="">
+            ${p.image
+              ? `<img src="${esc(p.image)}" alt="">`
+              : `<span class="search-thumb-icon"><i class="fa-regular fa-newspaper" aria-hidden="true"></i></span>`}
             <span>${esc(p.title)}</span>
           </a>`).join('')
-      : '<p class="empty">No articles found</p>';
+      : '<p class="empty">No results found</p>';
     box.hidden = false;
   });
 
@@ -422,6 +431,7 @@ function openContactModal(data) {
 
 function renderProfilePage(data) {
   const posts = visiblePosts(data);
+  const news = visibleNews(data);
   const role = currentRole(data);
   const companies = [...data.companies].sort((a, b) => (a.startDate > b.startDate ? -1 : 1));
   const education = [...(data.educationAndTrainings || [])].sort((a, b) => (a.startDate > b.startDate ? -1 : 1));
@@ -450,7 +460,7 @@ function renderProfilePage(data) {
               <h1>${PROFILE.name}</h1>
               <p class="headline">${esc(headline(data))}</p>
               <p class="meta">${esc(data.currentLocation)} · <a href="#" data-contact>Contact info</a></p>
-              <p class="meta strong">${years}+ years of experience · ${posts.length} articles</p>
+              <p class="meta strong">${years}+ years of experience · ${posts.length} articles${news.length ? ` · ${news.length} weekly news` : ''}</p>
             </div>
             <ul class="profile-orgs">
               ${headerOrgs.map((org) => `<li>${logo(org.companyName, education.includes(org) ? 'fa-solid fa-graduation-cap' : null, org.logo)}<span>${esc(org.companyName)}</span></li>`).join('')}
@@ -462,6 +472,21 @@ function renderProfilePage(data) {
       <section class="card section">
         <h2>About</h2>
         <div class="about-text clamp" id="about-text">${paragraphs(data.about || defaultAbout(data, years, role))}</div>
+      </section>
+
+      <section class="card section" id="news">
+        <div class="section-head">
+          <div>
+            <h2>News</h2>
+            <p class="sub">Weekly newsletter</p>
+          </div>
+        </div>
+        ${news.length ? `
+        <div class="news-list">
+          ${news.map((item, i) => newsItem(item, i >= 3)).join('')}
+        </div>
+        ${news.length > 3 ? `<button class="show-all" data-toggle-news>Show all ${news.length} news <i class="fa-solid fa-arrow-right"></i></button>` : ''}` : `
+        <p class="news-empty">No news published yet. Check back soon.</p>`}
       </section>
 
       <section class="card section" id="activity">
@@ -510,6 +535,11 @@ function renderProfilePage(data) {
   bindContact(data);
   bindSeeMore();
 
+  document.querySelector('[data-toggle-news]')?.addEventListener('click', (e) => {
+    document.querySelectorAll('.news-item.is-extra').forEach((el) => el.classList.remove('is-extra'));
+    e.currentTarget.remove();
+  });
+
   document.querySelector('[data-toggle-posts]')?.addEventListener('click', (e) => {
     document.querySelectorAll('.activity-item.is-extra').forEach((el) => el.classList.remove('is-extra'));
     e.currentTarget.remove();
@@ -544,11 +574,28 @@ function activityItem(post, extra) {
   </a>`;
 }
 
+function newsItem(item, extra) {
+  const date = new Date(item.dateString);
+  return `
+  <a class="news-item ${extra ? 'is-extra' : ''}" href="${esc(item.link)}">
+    ${item.image
+      ? `<img src="${esc(item.image)}" alt="" loading="lazy">`
+      : `<div class="news-badge" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></div>`}
+    <div class="activity-text">
+      <p class="activity-meta"><span class="issue-pill">Weekly News</span> · <span title="${esc(fullDate(date))}">${shortAgo(date)}</span></p>
+      <h3>${esc(item.title)}</h3>
+      <p class="activity-desc">${esc(item.description)}</p>
+    </div>
+  </a>`;
+}
+
 function miniPost(post) {
   return `
   <li>
     <a href="${esc(post.link)}">
-      <img src="${esc(post.image)}" alt="" loading="lazy">
+      ${post.image
+        ? `<img src="${esc(post.image)}" alt="" loading="lazy">`
+        : `<span class="mini-post-icon" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></span>`}
       <span>${esc(post.title)}</span>
     </a>
   </li>`;
@@ -707,15 +754,21 @@ function fillPostPage(data) {
   document.getElementById('mini-headline').textContent = text;
   document.getElementById('mini-location').textContent = data.currentLocation || '';
 
-  const current = data.publications.find((p) => articlePath(p.link) === articlePath(location.pathname));
+  const currentPath = articlePath(location.pathname);
+  const isNewsPage = location.pathname.includes('/news/');
+  const current = data.publications.find((p) => articlePath(p.link) === currentPath)
+    || (data.news || []).find((n) => articlePath(n.link) === currentPath);
 
   if (current && !publishedDate()) {
     const date = new Date(current.dateString);
+    const prefix = isNewsPage ? 'Weekly News · ' : '';
     document.getElementById('post-date').innerHTML =
-      `<span>${shortAgo(date, pageLang())}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
+      `${prefix}<span>${shortAgo(date, pageLang())}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
+  } else if (isNewsPage) {
+    document.getElementById('post-date').insertAdjacentHTML('afterbegin', 'Weekly News · ');
   }
 
-  if (current) {
+  if (current && !isNewsPage) {
     const otherLink = current.armenianLink || current.englishLink;
     const other = otherLink && data.publications.find((p) => articlePath(p.link) === articlePath(otherLink));
     if (other) {
@@ -728,14 +781,20 @@ function fillPostPage(data) {
   }
 
   const lang = pageLang();
-  const more = visiblePosts(data)
-    .concat(data.publications.filter((p) => p.hide))
-    .filter((p) => articlePath(p.link) !== articlePath(location.pathname))
-    .filter((p) => (lang === 'hy') === isArmenian(p.title))
-    .slice(0, 5);
+  const otherIssues = isNewsPage
+    ? visibleNews(data).filter((n) => articlePath(n.link) !== currentPath).slice(0, 5)
+    : [];
+  const more = otherIssues.length
+    ? otherIssues
+    : visiblePosts(data)
+        .concat(data.publications.filter((p) => p.hide))
+        .filter((p) => articlePath(p.link) !== currentPath)
+        .filter((p) => (lang === 'hy') === isArmenian(p.title))
+        .slice(0, 5);
 
   if (more.length) {
     const card = document.getElementById('more-posts');
+    if (otherIssues.length) card.querySelector('h3').textContent = 'More news';
     card.querySelector('ul').innerHTML = more.map(miniPost).join('');
     card.hidden = false;
   }

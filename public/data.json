@@ -8,6 +8,15 @@
   "github": "github.com/Janoyan",
   "linkedin": "www.linkedin.com/in/meruzh/",
   "youtube": "www.youtube.com/@meruzh",
+  "news": [
+    {
+      "title": "Weekly News: Dec 14–19, 2026",
+      "description": "Anthropic's global AI study, Cloudflare leaving Belgium's DNS, Operation Dystopia against Akira, Oracle24Shell, Google Gemini Titanium, an iOS camera bypass, and the 1Password breach.",
+      "image": "/components/news-dec-14-19/cover.jpg",
+      "link": "/news/dec-14-19-2026",
+      "dateString": "2026-12-19"
+    }
+  ],
   "publications": [
     {
       "title": "Ինչպես ստացա SISGP կրթաթոշակը",
