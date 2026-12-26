@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Weekly News: Dec 20–26, 2026</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1,maximum-scale=1"/>
+    <meta property="og:site_name" content="meruzh.com"/>
+    <meta property="og:type" content="article"/>
+    <meta property="article:published_time" content="2026-12-26T00:00:00.000Z"/>
+    <meta name="title" content="Weekly News: Dec 20–26, 2026"/>
+    <meta property="og:title" content="Weekly News: Dec 20–26, 2026"/>
+    <meta name="description" content="A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week."/>
+    <meta property="og:description" content="A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week."/>
+    <meta property="og:url" content="https://meruzh.com/news/dec-20-26-2026"/>
+    <meta property="og:image" content="https://meruzh.com/components/news-dec-20-26/cover.jpg"/>
+    <meta property="og:image:width" content="1920"/>
+    <meta property="og:image:height" content="1080"/>
+    <meta property="article:author" content="Meruzh Janoyan"/>
+    <meta name="author" content="Meruzh Janoyan"/>
+    <meta name="robots" content="index,follow,max-image-preview:large"/>
+    <meta property="twitter:title" content="Weekly News: Dec 20–26, 2026"/>
+    <meta property="twitter:description" content="A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week."/>
+    <meta name="twitter:image:src" content="https://meruzh.com/components/news-dec-20-26/cover.jpg"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta http-equiv="content-language" content="en-us">
+
+    <link rel="icon" href="/images/jan.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;400;700&display=swap" rel="stylesheet">
+    <style>
+        .news-story-date {
+            margin: -6px 0 16px;
+            font-size: 14px;
+            color: #666;
+        }
+        img.news-illustration {
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            height: auto;
+            margin: 16px auto 20px;
+            border-radius: 10px;
+        }
+        .news-sources-label {
+            margin: 16px 0 4px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #444;
+        }
+        .news-sources {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .news-sources li {
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+<div id="container" class="active">
+    <div class="wrapper">
+        <h1>Weekly News: Dec 20–26, 2026</h1>
+        <p class="news-story-date">A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week.</p>
+
+        <h2>Chat titles leak of other Gemini users</h2>
+        <p class="news-story-date">Dec 19, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/gemini-chat-titles.webp" alt="Illustration of Gemini chat titles leaking across users under a magnifying glass"/>
+        <p>A Vienna-based software developer found a critical bug in the Gemini chat app. By doing standard IDOR checks, he was able to subscribe to chat title events of other Gemini users. The data also contained IDs and timestamps.</p>
+        <p>You may think, why is this important—they are just chat titles. But actually, chat titles are generated based on a user's first message or question. And by combining multiple chat titles with timestamps, you may indirectly get some information about what is on users’ minds.</p>
+        <p>What he did was basically remove his account ID from the filters in request payload before subscribing to events. As a result, he started to receive chat title events of other users as well.</p>
+        <p>He reported the bug in September, and Google marked the issue as fixed in November. Google rewarded the developer $31,337.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://paul.koeck.dev/writeups/gemini-chat-titles" target="_blank" rel="noopener">paul.koeck.dev — Gemini chat titles leak writeup</a></li>
+        </ul>
+
+        <h2>it could chain multiple vulnerabilities and get root access</h2>
+        <p class="news-story-date">Dec 21, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/gpt-6-2-cyber.webp" alt="Illustration of layered hardware and software stacks being analyzed"/>
+        <p>OpenAI introduced its new model GPT‑6.2 Cyber specialised for cybersecurity work. It’s almost autonomous and requires very little human guidance for doing its job.</p>
+        <p>As per the article it outperforms Gemini Titanium and Mythos 5.2 in arbitrary code execution  82.7% vs 63.5% and 36.5%. It also uses more than 5x less output tokens comparing to Gemini model.</p>
+        <p>It’s good at scanning and patching software binaries and is able to test its fixes on physical devices or in emulators it built itself.</p>
+        <p>I think this ability also can help to discover supply chain attacks where attackers inject malicious code during build process.</p>
+        <p>In one investigation it combined six vulnerabilities of a firmware across the kernel and userspace and gave root access without credentials.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">OpenAI — Introducing GPT-6.2 Cyber</a></li>
+        </ul>
+
+        <h2>instead of aborting a loop continued and accepted invalid certificates</h2>
+        <p class="news-story-date">Dec 21, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/apple-boringssl.webp" alt="Illustration of a certificate validation loop bug causing TLS alerts on Apple devices"/>
+        <p>Apple patched a bug that could allow adversary-in-the-middle (AitM) attacks. An attacker could sit in an AitM position and read traffic from macOS and iOS devices.</p>
+        <p>There is an assumption that the bug had been there since 2018.</p>
+        <p>Alex Radocea investigated the issue, and based on his report, the bug was in the implementation of BoringSSL, where a loop—instead of aborting when the first certificate failed—continued processing the other ones. As a result, an invalid certificate could be used in TLS connections.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener">Apple Support — Security update 150281</a></li>
+            <li><a href="https://www.supernetworks.org/pages/blog/never-a-boring-ssl" target="_blank" rel="noopener">Supernetworks — Never a BoringSSL</a></li>
+            <li><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" target="_blank" rel="noopener">The Hacker News — Apple patches iPhone zero-day</a></li>
+        </ul>
+
+        <h2>real-time security watcher to AI agents</h2>
+        <p class="news-story-date">Dec 21, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/deepmind-monitor.webp" alt="Google DeepMind illustration of a runtime security monitor guarding tool execution"/>
+        <p>Google DeepMind introduced a stateful neuro-symbolic runtime monitor that watches autonomous coding agents and stops harmful actions caused by prompt injections or AI mistakes right before a tool executes them.</p>
+        <p>It is a combination of regular software and an AI helper component. Most of the routine checks is done by the software part; however, more sophisticated cases are forwarded to the AI helper.</p>
+        <p>Because the main part of the job is handled by the software component, it is very fast. However, whenever the AI helper is involved in decisions, checks usually take about two seconds.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener">Google DeepMind — Bringing real-time security oversight to AI agents</a></li>
+        </ul>
+
+        <h2>A vulnerability in Google Messages could be exploited for zero-click remote code execution.</h2>
+        <p class="news-story-date">Dec 21, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/google-messages-rce.webp" alt="Diagram explaining the Google Messages RCS zero-click RCE path traversal flow"/>
+        <p>The flaw was in how Google Messages handled attachment filenames and relative paths. By adding relative paths to attachment names, the researcher was able to place specific files into targeted folders inside the app's private storage. Then, by chaining a separate memory corruption bug, it became possible to execute arbitrary code within the app.</p>
+        <p>Roughly, the process works like this:</p>
+        <p>Step 1. The attacker sends malicious files via Google Messages as attachments with relative paths in their filenames (e.g., ../scheme-stage.bin and ../../shared_prefs/…).</p>
+        <p>Step 2. Google Messages automatically downloads and stores them in the attacker-specified locations.</p>
+        <p>Step 3. The Google Messages app restarts (for example, after a phone reboot or background restart).</p>
+        <p>Step 4. The attacker sends any message from a number that is not a contact on the victim's device. Because the sender is unknown, the spam classifier triggers and executes the planted malicious code.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://towerofhanoi.it/writeups/google-messages-rcs-rce" target="_blank" rel="noopener">towerofhanoi.it — Google Messages RCS zero-click RCE writeup</a></li>
+        </ul>
+
+        <h2>opened pull requests, encrypted secrets, downloaded artifacts</h2>
+        <p class="news-story-date">Dec 18-20, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/gemini-cli-attack.gif" alt="Animated diagram showing a fork PR triggering E2E, encrypting GEMINI_API_KEY with RSA, and uploading it as a public artifact"/>
+        <p>On December 18, 19 and 20 there were attacks on more than 20 open-source repositories including Gemini CLI. Attackers were creating pull requests (PRs) that were stealing secrets available in Github Actions even without merging them.</p>
+        <p>In Gemini CLI’s case they were able to steal Gemini API key that was available in the chained run environment. By opening a new pull request, Github actions were  automatically running and that key was available in run environment to be able to run E2E tests. Attackers added a script in the PR, which encrypted the API key using a public-key encryption (RSA) and published that encrypted data as an artifact. As a result everyone could access that artifact as it was public but only attackers could decrypt it as they had the private key.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase" target="_blank" rel="noopener">SafeDep — Fork pull request secret theft (Gemini CLI, Supabase)</a></li>
+            <li><a href="https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis" target="_blank" rel="noopener">SafeDep — Fork pull request attack returns (tRPC, Chakra UI, Genesis)</a></li>
+        </ul>
+
+        <h2>credit card data stealer through WebRTC</h2>
+        <p class="news-story-date">Dec 24, 2026</p>
+        <img class="news-illustration" src="/components/news-dec-20-26/webrtc-card-stealer.webp" alt="Illustration of a credit card with injected jsDelivr loader script and WebRTC label"/>
+        <p>On December 24th, Guardio published a report about a credit card information stealer script. The script was injected into around 300 payment forms across different websites, and since November, pages with the infected form were loaded 1.7 million times.</p>
+        <p>Here's how it worked:</p>
+        <p>Hackers added a script tag to various payment forms to load a tiny loader script from the jsDelivr CDN. They used familiar names such as jquery-3.6.4.js, vue.global.prod.js, and others, probably to avoid looking suspicious. How they got write access to those forms is still unknown.</p>
+        <p>The loader script activated only on payment pages. As soon as a card field like #cvv appeared, the loader connected to the attacker's server over WebRTC to download and execute the stealer script. When the user hovered over the pay button, it grabbed the card details (number, expiry date, CVV).</p>
+        <p>To bypass network monitoring tools, it used a WebRTC connection instead of HTTP requests to send the stolen credit card data to the server.</p>
+        <p>Classic card skimmers usually target online shops, but this ones targeted services where users don't have a choice about where to pay: fines, bills, social security, taxes, and more.</p>
+        <p class="news-sources-label">Sources:</p>
+        <ul class="news-sources">
+            <li><a href="https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages" target="_blank" rel="noopener">Guardio Labs — Partyline card-skimming crew on 300 payment pages</a></li>
+            <li><a href="https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer" target="_blank" rel="noopener">Guardio Labs — Papercut credit card stealer on 80 US newspaper websites</a></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

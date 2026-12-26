@@ -10,6 +10,13 @@
   "youtube": "www.youtube.com/@meruzh",
   "news": [
     {
+      "title": "Weekly News: Dec 20–26, 2026",
+      "description": "A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week.",
+      "image": "/components/news-dec-20-26/cover.jpg",
+      "link": "/news/dec-20-26-2026",
+      "dateString": "2026-12-26"
+    },
+    {
       "title": "Weekly News: Dec 14–19, 2026",
       "description": "A fake job interview and live coding challenge that hacked a developer's computer, iPhone camera usage without permission, and other stories that caught my attention this week.",
       "image": "/components/news-dec-14-19/cover.jpg",
