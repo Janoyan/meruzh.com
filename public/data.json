@@ -10,6 +10,13 @@
   "youtube": "www.youtube.com/@meruzh",
   "news": [
     {
+      "title": "ByteDance UI-TARS Vulnerability (CVE-2026-81735)",
+      "description": "A critical CVSS 10.0 missing-authentication flaw in ByteDance's UI-TARS open-source AI tool, why vulnerable npm packages stayed live after the GitHub fix, and how it can be exploited with DNS rebinding.",
+      "image": "/components/bytedance-ui-tars-vulnerability/cover.jpg",
+      "link": "/news/bytedance-ui-tars-vulnerability",
+      "dateString": "2026-12-29"
+    },
+    {
       "title": "Weekly News: Dec 20–26, 2026",
       "description": "A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week.",
       "image": "/components/news-dec-20-26/cover.jpg",

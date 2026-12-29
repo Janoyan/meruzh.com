@@ -460,7 +460,7 @@ function renderProfilePage(data) {
               <h1>${PROFILE.name}</h1>
               <p class="headline">${esc(headline(data))}</p>
               <p class="meta">${esc(data.currentLocation)} · <a href="#" data-contact>Contact info</a></p>
-              <p class="meta strong">${years}+ years of experience · ${posts.length} articles${news.length ? ` · ${news.length} weekly news` : ''}</p>
+              <p class="meta strong">${years}+ years of experience · ${posts.length} articles</p>
             </div>
             <ul class="profile-orgs">
               ${headerOrgs.map((org) => `<li>${logo(org.companyName, education.includes(org) ? 'fa-solid fa-graduation-cap' : null, org.logo)}<span>${esc(org.companyName)}</span></li>`).join('')}
@@ -478,7 +478,6 @@ function renderProfilePage(data) {
         <div class="section-head">
           <div>
             <h2>News</h2>
-            <p class="sub">Weekly newsletter</p>
           </div>
         </div>
         ${news.length ? `
@@ -582,7 +581,7 @@ function newsItem(item, extra) {
       ? `<img src="${esc(item.image)}" alt="" loading="lazy">`
       : `<div class="news-badge" aria-hidden="true"><i class="fa-regular fa-newspaper"></i></div>`}
     <div class="activity-text">
-      <p class="activity-meta"><span class="issue-pill">Weekly News</span> · <span title="${esc(fullDate(date))}">${shortAgo(date)}</span></p>
+      <p class="activity-meta">${PROFILE.name} posted this · <span title="${esc(fullDate(date))}">${shortAgo(date)}</span></p>
       <h3>${esc(item.title)}</h3>
       <p class="activity-desc">${esc(item.description)}</p>
     </div>
@@ -761,16 +760,14 @@ function fillPostPage(data) {
 
   if (current && !publishedDate()) {
     const date = new Date(current.dateString);
-    const prefix = isNewsPage ? 'Weekly News · ' : '';
     document.getElementById('post-date').innerHTML =
-      `${prefix}<span>${shortAgo(date, pageLang())}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
-  } else if (isNewsPage) {
-    document.getElementById('post-date').insertAdjacentHTML('afterbegin', 'Weekly News · ');
+      `<span>${shortAgo(date, pageLang())}</span> · ${esc(fullDate(date, pageLang()))} · <i class="fa-solid fa-earth-americas"></i>`;
   }
 
-  if (current && !isNewsPage) {
+  if (current) {
     const otherLink = current.armenianLink || current.englishLink;
-    const other = otherLink && data.publications.find((p) => articlePath(p.link) === articlePath(otherLink));
+    const allItems = data.publications.concat(data.news || []);
+    const other = otherLink && allItems.find((p) => articlePath(p.link) === articlePath(otherLink));
     if (other) {
       const label = current.armenianLink ? 'Կարդալ հայերեն' : 'Read in English';
       document.getElementById('post-lang').innerHTML = `
