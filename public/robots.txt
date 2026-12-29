@@ -1,3 +1,29 @@
 User-agent: *
-Disallow: /components
+Allow: /
+Disallow: /cover_generator.html
+Disallow: /components/*/*.html
+
+# Explicitly welcome AI search and indexing crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://meruzh.com/sitemap.xml
 Sitemap: https://meruzh.com/sitemapx.xml

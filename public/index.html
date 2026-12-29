@@ -1,24 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Meruzh Janoyan's personal website</title>
+    <title>Meruzh Janoyan — Cybersecurity &amp; Software Engineering</title>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <meta property="og:site_name" content="meruzh.com"/>
     <meta property="og:type" content="profile"/>
-    <meta name="title" content="Meruzh Janoyan's personal website"/>
-    <meta property="og:title" content="Meruzh Janoyan's personal website"/>
-    <meta name="description" content="The website contains career information and writings from Meruzh Janoyan"/>
-    <meta property="og:description" content="The website contains career information and writings from Meruzh Janoyan"/>
-    <meta property="og:url" content="https://meruzh.com"/>
-    <meta property="og:image" content="/images/jan.jpeg"/>
+    <meta name="title" content="Meruzh Janoyan — Cybersecurity &amp; Software Engineering"/>
+    <meta property="og:title" content="Meruzh Janoyan — Cybersecurity &amp; Software Engineering"/>
+    <meta name="description" content="Personal website of Meruzh Janoyan — cybersecurity student and former Senior Software Engineer. Security news, technical articles, and career history."/>
+    <meta property="og:description" content="Personal website of Meruzh Janoyan — cybersecurity student and former Senior Software Engineer. Security news, technical articles, and career history."/>
+    <meta property="og:url" content="https://meruzh.com/"/>
+    <meta name="image" property="og:image" content="https://meruzh.com/images/my-photo-1.jpg"/>
     <meta name="author" content="Meruzh Janoyan"/>
     <meta name="robots" content="index,follow,max-image-preview:large"/>
-    <meta property="twitter:title" content="Meruzh Janoyan's personal website"/>
-    <meta property="twitter:description" content="The website contains career information and writings from Meruzh Janoyan"/>
-    <meta name="twitter:image:src" content="/images/jan.jpeg"/>
+    <meta name="twitter:title" content="Meruzh Janoyan — Cybersecurity &amp; Software Engineering"/>
+    <meta name="twitter:description" content="Personal website of Meruzh Janoyan — cybersecurity student and former Senior Software Engineer. Security news, technical articles, and career history."/>
+    <meta name="twitter:image" content="https://meruzh.com/images/my-photo-1.jpg"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta http-equiv="content-language" content="en-us">
+    <link rel="canonical" href="https://meruzh.com/"/>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "meruzh.com",
+          "url": "https://meruzh.com/",
+          "description": "Personal website, cybersecurity news, and software engineering articles by Meruzh Janoyan."
+        },
+        {
+          "@type": "Person",
+          "name": "Meruzh Janoyan",
+          "url": "https://meruzh.com/",
+          "image": "https://meruzh.com/images/my-photo-1.jpg",
+          "jobTitle": "Cybersecurity Student | Former Senior Software Engineer",
+          "description": "I'm a software engineer turned cybersecurity student. Since 2016 I have been building web applications, mostly on the back end with Node.js and TypeScript, growing from intern to Senior Software Engineer and Technical Lead. Along the way I worked on microservice systems with dozens of services, led back-end teams, and helped ship products used by companies around the world — from an Esports statistics portal to a global employee onboarding platform. Security is where my path started: my bachelor's degree is in Information Security. In 2026 I returned to it full-time, starting a Master's in Cybersecurity at Karlstad University in Sweden. I also write articles and essays about software engineering, cybersecurity and life as a developer — you can find them in the Activity section below.",
+          "sameAs": [
+            "https://github.com/Janoyan",
+            "https://www.linkedin.com/in/meruzh/",
+            "https://www.youtube.com/@meruzh"
+          ]
+        }
+      ]
+    }
+    </script>
 
     <link rel="icon" href="/images/jan.jpeg" type="image/jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
@@ -26,6 +53,51 @@
     <script src="/script.js"></script>
 </head>
 <body class="profile-page">
-<noscript><p style="padding:20px">This page needs JavaScript to show the profile.</p></noscript>
+  <main id="static-profile" style="max-width:780px;margin:32px auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.6">
+    <h1>Meruzh Janoyan</h1>
+    <p>Cybersecurity Student | Former Senior Software Engineer — Karlstad, Sweden</p>
+    <p>I'm a software engineer turned cybersecurity student. Since 2016 I have been building web applications, mostly on the back end with Node.js and TypeScript, growing from intern to Senior Software Engineer and Technical Lead. Along the way I worked on microservice systems with dozens of services, led back-end teams, and helped ship products used by companies around the world — from an Esports statistics portal to a global employee onboarding platform.</p>
+    <p>Security is where my path started: my bachelor's degree is in Information Security. In 2026 I returned to it full-time, starting a Master's in Cybersecurity at Karlstad University in Sweden.</p>
+    <p>I also write articles and essays about software engineering, cybersecurity and life as a developer — you can find them in the Activity section below.</p>
+    <h2>News</h2>
+    <ul>
+      <li><a href="/news/bytedance-ui-tars-vulnerability">ByteDance UI-TARS Vulnerability (CVE-2026-81735)</a> (2026-12-29) — A critical CVSS 10.0 missing-authentication flaw in ByteDance's UI-TARS open-source AI tool, why vulnerable npm packages stayed live after the GitHub fix, and how it can be exploited with DNS rebinding.</li>
+      <li><a href="/news/dec-20-26-2026">Weekly News: Dec 20–26, 2026</a> (2026-12-26) — A WebRTC credit card stealer hitting 300 payment pages, a zero-click Google Messages bug, GitHub Actions secret theft via pull requests, and other stories that caught my attention this week.</li>
+      <li><a href="/news/dec-14-19-2026">Weekly News: Dec 14–19, 2026</a> (2026-12-19) — A fake job interview and live coding challenge that hacked a developer's computer, iPhone camera usage without permission, and other stories that caught my attention this week.</li>
+    </ul>
+    <h2>Articles &amp; Essays</h2>
+    <ul>
+      <li><a href="/articles/si-scholarship">My story on SI Scholarship for Global Professionals</a> (2026-12-02) — Why I left software engineering to study again, and how I won the Swedish Institute scholarship and then fought for a residence permit through Moscow.</li>
+      <li><a href="/articles/cybersecurity-fe-side-limitations">Cybersecurity. Client side Limitations</a> (2026-05-23) — The hacking experience that proved to me that client-side limitations cannot provide any real level of security</li>
+      <li><a href="/articles/remarketing">Remarketing. Why Do Ads Follow Us Around?</a> (2026-01-15) — This article examines remarketing not from the seller's perspective, but from the perspective of ordinary people who are being targeted by it.</li>
+      <li><a href="/articles/ielts-test-preparation">How I improved my English</a> (2025-10-25) — This is the story of my English test preparation — how I improved my English level from B2 (IELTS band score 6) to C1 (IELTS band score 7.5) in about five months, entirely on my own, without a tutor or any paid lessons. </li>
+      <li><a href="/essay/it-heaven">IT HEAVEN</a> (2023-11-17) — “IT Heaven” imagines the afterlife for IT workers: Hell mirrors toxic workplaces, Heaven offers freedom and fulfillment. Through interviews, it critiques the ethical impact of tech, showing that true guidance comes from conscience, not rules.</li>
+      <li><a href="/articles/guilty-programmer">GUILTY programmer</a> (2023-01-21) — “Guilty Programmer” explains why experienced developers often fail to write clean code. Reasons include lack of confidence in a new team, fear of breaking legacy code, tight deadlines, frequent requirement changes, and avoiding conflicts in reviews. Overconfidence or low motivation can also lead to poor-quality code. Ultimately, clean coding depends not just on skill, but on environment, discipline, and team culture.</li>
+      <li><a href="/articles/warriors-code">WARRIOR’S CODE</a> (2022-06-17) — “Warrior’s Code” portrays a developer as a disciplined warrior navigating the challenges of programming. Through the metaphorical journey across heap, stack, event loop, and error handler, the story highlights his rules: paying for tools, managing time via high- and medium-productivity periods, automating repetitive tasks with helper scripts, and staying engaged to avoid boredom. It emphasizes professionalism, foresight, and thoughtful work habits as keys to success in development.</li>
+      <li><a href="/articles/ip-rotation">IP Rotation with NodeJS and Heroku</a> (2022-04-11) — The article explains how to perform IP rotation for data scraping using NodeJS and Heroku. A script makes HTTP requests to a list of URLs and handles rate-limit errors by restarting the Heroku dyno, which automatically changes its IP address. It details the setup of the NodeJS script, use of the Heroku API for dyno restarts, configuration of environment variables, and deployment steps to ensure continuous operation despite IP blocks.</li>
+      <li><a href="/articles/testing-asynchronous-events-using-manual-promise">Testing Asynchronous Events Using Manual Promise</a> (2021-12-15) — The article describes testing asynchronous events in a NodeJS. To handle a certain event, a custom ManualPromise class was created, allowing tests to await and control the event’s resolution. This approach enabled integration tests with Mocha to reliably pass or fail based on the event outcome.</li>
+      <li><a href="/articles/powerful-aggregation-framework-of-mongodb">Powerful Aggregation Framework of MongoDB</a> (2021-07-30) — The article explains the powerful aggregation framework of MongoDB, which processes and transforms data through a sequence of pipeline stages. It covers key stages like $lookup for joins, $unwind and $group for categorization, $bucketAuto for automatic grouping, $facet for multiple pipelines, $geoNear for location queries, $graphLookup for recursive searches, and $out for storing results. Each stage is illustrated with examples, showing how to manipulate and analyze data efficiently within MongoDB.</li>
+      <li><a href="/articles/programming-prolongs-life">Programming Prolongs Life</a> (2021-07-10) — In this short article I shared my thoughts about creativity and how it's related to programming.</li>
+      <li><a href="/articles/monolithic-apps-with-the-intent-of-microservices">Monolithic Apps With The Intent Of Microservices</a> (2021-03-22) — Microservices are great but they can complicate your work when you're not sure what your app will become eventually. Sometimes having monolithic app is better choice.</li>
+      <li><a href="/articles/cloud-services-vs-fake-startup-ideas">Cloud Services VS Fake Startup Ideas</a> (2021-03-12) — An article about how to use free tiers of cloud services to release MVPs of your startup ideas.</li>
+      <li><a href="/articles/circle-ci-contexts">Management of environment files using CircleCI contexts</a> (2021-02-13) — In this article I have described a mechanism which allows to facilitate management of .env files by using CircleCI contexts and a little bit scripting.</li>
+      <li><a href="/articles/6-tips-to-speed-up-node-js-apps-develop">Six tips to speed up Node.js Apps development</a> (2020-12-16) — This article highlights the six most important tips I have learned by analyzing my previous projects from the last few years. In it, I have compiled a list of recommendations to help in facilitating the development process of node.js apps. There aren't only six tips, of course, I've only listed the six most important ones according to my experience.</li>
+      <li><a href="/articles/cybersecurity-login-with-social-accounts">[cybersecurity] Login with social account</a> (2020-08-16) — Often in various websites and applications we see social login feature. Let's try to understand,if there is an information risk arising from that and ways of protecting our personal information.</li>
+      <li><a href="/articles/adventures-of-promise-in-bluebird-world">Adventures of Promise in Bluebird world</a> (2020-04-09) — Once upon a time a boy named Promise decided to go travel in one of the famous worlds in his reality. Article is about several useful methods of bluebird npm package.</li>
+      <li><a href="/articles/cursor-in-mongo-db">Cursor in MongoDB</a> (2019-09-28) — The article explains the basics of MongoDB cursors, which represent a set of documents matching a query.</li>
+    </ul>
+    <h2>Armenian Articles</h2>
+    <ul>
+      <li><a href="/articles/si-scholarship-arm">Ինչպես ստացա SISGP կրթաթոշակը</a> (2026-12-02)</li>
+      <li><a href="/articles/remarketing-arm">Ռեմարքեթինգ։ Ինչու՞ են գովազդները մեզ հետապնդում</a> (2026-01-15)</li>
+      <li><a href="/articles/unwanted-emails-arm">Ինչպե՞ս ազատվել անցանկալի էլեկտրոնային նամակներից</a> (2026-01-06)</li>
+      <li><a href="/articles/cookie-consent-banner-arm">«Cookie»-ի համաձայնության պաստառը</a> (2025-12-27)</li>
+      <li><a href="/essay/it-heaven-arm">ՏՏ Դատաստան</a> (2023-11-17)</li>
+      <li><a href="/articles/guilty-programmer-arm">Մեղսավոր ծրագրավորող</a> (2023-01-21)</li>
+      <li><a href="/articles/warriors-code-arm">ՄԱՐՏԻԿԻ ԿԱՆՈՆՆԵՐԸ</a> (2022-06-17)</li>
+      <li><a href="/articles/ip-rotation-arm">Heroku: Մեկ NodeJS ծրագրի բազմաթիվ IP հասցեներ</a> (2022-04-11)</li>
+      <li><a href="/articles/login-with-social-account-arm">ՄՈՒՏՔ ԱՅԼ ԿԱՅՔԻ ՄԻՋՈՑՈՎ</a> (2020-08-16)</li>
+    </ul>
+  </main>
 </body>
 </html>
